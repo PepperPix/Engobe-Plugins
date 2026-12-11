@@ -1,0 +1,23 @@
+{
+  "name": "engobe-plugin-contact-form",
+  "version": "0.0.0-development",
+  "private": true,
+  "description": "Browser assets and tests for the Engobe contact form plugin.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "altcha": "3.9.0"
+  },
+  "devDependencies": {
+    "@droidsolutions-oss/semantic-release-nuget": "^2.0.1",
+    "@droidsolutions-oss/semantic-release-update-file": "^1.4.0",
+    "@playwright/test": "1.66.0",
+    "@semantic-release/changelog": "^7.0.0",
+    "@semantic-release/git": "^11.0.1",
+    "esbuild": "0.28.2",
+    "semantic-release": "^25.0.9",
+    "semantic-release-monorepo": "^8.0.2"
+  }
+}

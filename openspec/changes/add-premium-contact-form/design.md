@@ -32,7 +32,7 @@ Das Plugin rendert ein zugängliches Kontaktformular und sendet es an den gemein
 - Der Form-Service sperrt verbrauchte Challenge-IDs atomar bis zum Ablauf des zehnminütigen Nachweises. Die Replay-Sperre enthält keine Forminhalte und ist keine Mail-Idempotenzspeicherung.
 - Es gibt in der ersten Version keine Idempotenzspeicherung und keine automatische Wiederholung. Bei unklarem SMTP-Ausgang muss die Meldung vor einer manuellen Wiederholung vor möglicher Dublette warnen; ein erneuter Versand erfolgt nur nach ausdrücklicher Besucheraktion.
 
-## Vorgeschlagener Vertrag
+## Abgestimmter Vertrag
 
 - Endpoint: `POST /v1/forms/{formId}/submissions`
 - `formId` ist eine öffentliche, nicht geheime Kennung. Sie darf nicht als Authentifizierung oder Schutz vor Missbrauch dargestellt werden.
@@ -52,7 +52,16 @@ Das Plugin rendert ein zugängliches Kontaktformular und sendet es an den gemein
 
 ## Offene Abstimmungen
 
-Es sind keine weiteren Architektur- oder Vertragsentscheidungen offen; die Implementierung muss die vereinbarten Pflichtfelder, Limits und Duplikatwarnung abbilden.
+Am 11.12.2026 wurde ergänzend vereinbart: Die Website darf Formular-Markup und CSS selbst
+gestalten. Das Plugin bindet sich über einen dokumentierten HTML-Vertrag daran und verantwortet
+Challenge, Validierung, Versand und Zustände; zusätzlich bietet es einen Standard-Shortcode an.
+Vorerst bleiben nur die vier vereinbarten Felder unterstützt. Zusätzliche frei definierbare Felder
+würden eine gemeinsame Erweiterung des Dienstvertrags erfordern und werden nicht stillschweigend
+übermittelt.
+
+Engobe stellt selbstschließende Shortcodes, Plugin-Assets und Slots bereit; ein umschließender
+Block-Shortcode ist für diesen Ansatz nicht nötig. Das Paket wurde lokal mit Engobe 2.0.0
+installiert und der Standard-Shortcode gerendert; weitere Bedienbarkeitsprüfungen bleiben offen.
 
 ## Konsequenzen
 

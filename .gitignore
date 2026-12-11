@@ -2,3 +2,6 @@ node_modules/
 *.nupkg
 .DS_Store
 /graphify-out/
+/plugins/contact-form/static/contact-form.js
+/plugins/contact-form/static/altcha-LICENSE.txt
+/plugins/contact-form/test-results/

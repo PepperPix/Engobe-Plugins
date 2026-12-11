@@ -1,0 +1,7 @@
+name: contact-form
+version: "0.1.0"
+description: "Accessible contact forms backed by a separately operated form service."
+slots:
+  - body_end
+shortcodes:
+  - contact_form

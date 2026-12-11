@@ -10,6 +10,8 @@ and of the other plugins in this repository.
 
 - `email-protect` — obfuscates email addresses in generated HTML to reduce scraping by spam bots.
   Distributed as `Engobe.Plugin.EmailProtect`; the first Engobe package release is `2.0.0`.
+- `contact-form` — customizable forms for a separately operated form service. The package is in
+  development and has not been published; see [its documentation](plugins/contact-form/README.md).
 
 ## Installation
 

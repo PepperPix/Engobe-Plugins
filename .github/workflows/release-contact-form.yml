@@ -1,0 +1,51 @@
+name: Release Contact Form
+
+on:
+  push:
+    branches: ["main", "beta"]
+    paths: ["plugins/contact-form/**"]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-22.04
+    if: github.event_name == 'push' && vars.RELEASE_ENABLED == 'true'
+    defaults:
+      run:
+        working-directory: plugins/contact-form
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.CI_GITHUB_TOKEN }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: plugins/contact-form/pnpm-lock.yaml
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: node build.mjs
+      - run: node node_modules/@playwright/test/cli.js install --with-deps chromium --only-shell
+      - run: node node_modules/@playwright/test/cli.js test
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: nuget_login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      - name: Semantic release
+        env:
+          GITHUB_TOKEN: ${{ secrets.CI_GITHUB_TOKEN }}
+          NUGET_TOKEN: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
+        run: node node_modules/semantic-release/bin/semantic-release.js
