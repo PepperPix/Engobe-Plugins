@@ -28,17 +28,22 @@ test("live ALTCHA proof is verified without sending mail", async ({ page }) => {
     await page.goto(url);
     if (!builtSite) await page.addScriptTag({ path: resolve("static/contact-form.js") });
     const widget = page.locator("altcha-widget");
+    if (builtSite) await page.getByLabel("Name", { exact: true }).focus();
     await page.keyboard.press("Tab");
     await expect(page.getByLabel("E-Mail", { exact: true })).toBeFocused();
     await page.keyboard.type("visitor@127.0.0.1");
     await page.keyboard.press("Tab");
+    if (builtSite) {
+        await expect(page.getByLabel("Betreff", { exact: true })).toBeFocused();
+        await page.keyboard.press("Tab");
+    }
     await expect(page.getByLabel("Nachricht", { exact: true })).toBeFocused();
     await page.keyboard.type("ALTCHA keyboard compatibility test");
     await page.keyboard.press("Tab");
     await expect(widget.getByRole("checkbox")).toBeFocused();
     await page.keyboard.press("Space");
     await expect.poll(() => widget.evaluate(element => element.getState?.()), { timeout: 90_000 }).toBe("verified");
-    const submit = page.getByRole("button", { name: "Senden" });
+    const submit = page.locator("form[data-contact-form]").getByRole("button", { name: /senden/i });
     for (let tab = 0; tab < 4 && !(await submit.evaluate(element => element.matches(":focus"))); tab++) {
         await page.keyboard.press("Tab");
     }

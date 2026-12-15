@@ -3,11 +3,11 @@
 The plugin supplies a browser submission controller and locally bundled ALTCHA widget for a
 separately operated form service. Nanopix hosting is currently available; another backend may be
 used if it implements the same challenge and submission contract. No SMTP credentials belong in
-the site. This package has not yet been published.
+the site.
 
 ## Installation and standard form
 
-After publication, install `Engobe.Plugin.ContactForm` with `engobe plugin add`. Enable
+Run `engobe plugin add Engobe.Plugin.ContactForm` in the site directory. Enable
 `contact-form` for the relevant collection in `site.yaml` and ensure its layout renders
 `{{ slot 'body_end' }}`. For example:
 
