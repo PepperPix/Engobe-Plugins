@@ -13,9 +13,9 @@ site and its privacy notice are owned by `nanopix.github.io`; findings come back
 - [ ] P.3 Independent review before release (3.2).
 - [ ] P.4 Publish `Engobe.Plugin.ContactForm` via the per-plugin release workflow (1.6) and
   verify installation from the published package on a clean test site (2.3).
-- [ ] P.5 Add the missing scenarios to "NuGet distribution and compatibility", "CORS is browser
-  interoperability only" and "Map service outcomes to safe user feedback" so the change can be
-  archived after the pilot.
+
+OpenSpec validation fixes for this change (missing scenarios) are deferred to
+`harden-form-service-post-pilot` in `nanopix/SMTP-Smarthosting`.
 
 ## 1. Product and service contract
 
