@@ -1,0 +1,14 @@
+<form data-contact-form data-contact-form-id="{{ arg0 | html.escape }}" data-contact-endpoint="{{ if arg1 }}{{ arg1 | html.escape }}{{ else }}https://formmail.nanopix.de{{ end }}" method="post">
+ <fieldset data-contact-fields disabled>
+  <legend>Kontaktformular</legend>
+  <p><label>Name <input name="name" autocomplete="name" maxlength="100"></label></p>
+  <p><label>E-Mail <input name="email" type="text" inputmode="email" autocomplete="email" maxlength="254" required></label></p>
+  <p><label>Betreff <input name="subject" maxlength="150"></label></p>
+  <p><label>Nachricht <textarea name="message" maxlength="5000" required></textarea></label></p>
+  <altcha-widget auto="off" name="altcha"></altcha-widget>
+  <p data-contact-status role="status" aria-live="polite"></p>
+  <p data-contact-uncertain hidden><label><input type="checkbox" data-contact-confirm-retry> Ich verstehe, dass meine Nachricht bereits angenommen worden sein könnte und ein erneuter Versand eine Dublette erzeugen kann.</label></p>
+  <button type="submit" disabled>Nachricht senden</button>
+ </fieldset>
+  <noscript>Zum Senden des Formulars muss JavaScript aktiviert sein.</noscript>
+</form>

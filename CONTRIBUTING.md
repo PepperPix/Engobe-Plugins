@@ -45,6 +45,10 @@ Local release hooks must use `require.resolve` so the monorepo wrapper can impor
 its own directory. The manifest prepare hook keeps `plugin.yaml` synchronized with the
 NuGet package version.
 
+The contact-form plugin follows the same convention in `plugins/contact-form/release.config.cjs`,
+using the `contact-form` scope and `contact-form-v` tags. Its workflow builds the browser bundle
+and runs tests before packaging.
+
 ## Pull Requests
 
 - Keep changes scoped to a single plugin per pull request where possible — this keeps the

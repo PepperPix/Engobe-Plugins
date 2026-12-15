@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package>
+  <metadata>
+    <id>Engobe.Plugin.ContactForm</id>
+    <version>0.1.0</version>
+    <authors>PepperPix</authors>
+    <license type="expression">Apache-2.0</license>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/PepperPix/Engobe-Plugins</projectUrl>
+    <repository type="git" url="https://github.com/PepperPix/Engobe-Plugins.git" />
+    <description>Accessible contact forms for Engobe. Currently requires Nanopix form hosting or another compatible backend.</description>
+    <tags>engobe-plugin</tags>
+  </metadata>
+  <files>
+    <file src="plugin.yaml" target="content/plugin.yaml" />
+    <file src="slots/body_end.html" target="content/slots/body_end.html" />
+    <file src="shortcodes/contact_form.html" target="content/shortcodes/contact_form.html" />
+    <file src="static/contact-form.js" target="content/static/contact-form.js" />
+    <file src="static/altcha-LICENSE.txt" target="content/static/altcha-LICENSE.txt" />
+    <file src="README.md" target="content/README.md" />
+    <file src="README.md" target="README.md" />
+  </files>
+</package>
