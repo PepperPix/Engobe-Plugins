@@ -181,6 +181,8 @@ function initialize(form) {
                 show("Das Formular ist nicht verfügbar. Bitte nutze eine andere Kontaktmöglichkeit.");
             } else if (response.status === 422) {
                 show("Die Sicherheitsprüfung ist fehlgeschlagen oder abgelaufen. Bitte wiederhole sie.");
+            } else if (response.status === 503) {
+                show("Der Dienst ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.");
             } else {
                 uncertain = true;
                 show("Die Annahme konnte nicht bestätigt werden. Die Nachricht könnte bereits angenommen worden sein.");

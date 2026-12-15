@@ -101,6 +101,55 @@ test("honors Retry-After and does not automatically retry", async ({ page }) => 
     expect(requests).toBe(1);
 });
 
+test("shows 503 as temporary and retryable without a duplicate warning", async ({ page }) => {
+    let requests = 0;
+    await page.route("**/v1/forms/*/submissions", async route => {
+        requests++;
+        await route.fulfill({ status: 503 });
+    });
+    await openForm(page);
+    await fillForm(page);
+    await fakeProof(page);
+    await page.getByRole("button", { name: "Senden" }).click();
+    await expect(page.getByRole("status")).toContainText("vorübergehend nicht verfügbar");
+    await expect(page.getByText("Dublette möglich")).toBeHidden();
+
+    await fakeProof(page);
+    await page.getByRole("button", { name: "Senden" }).click();
+    await expect.poll(() => requests).toBe(2);
+    await expect(page.getByText("Dublette möglich")).toBeHidden();
+});
+
+test("keeps the duplicate warning for an ambiguous 504 response", async ({ page }) => {
+    await page.route("**/v1/forms/*/submissions", route => route.fulfill({ status: 504 }));
+    await openForm(page);
+    await fillForm(page);
+    await fakeProof(page);
+    await page.getByRole("button", { name: "Senden" }).click();
+    await expect(page.getByRole("status")).toContainText("Annahme konnte nicht bestätigt werden");
+    await expect(page.getByText("Dublette möglich")).toBeVisible();
+});
+
+test("keeps an earlier duplicate warning when a confirmed retry gets 503", async ({ page }) => {
+    let requests = 0;
+    await page.route("**/v1/forms/*/submissions", async route => {
+        requests++;
+        await route.fulfill({ status: requests === 1 ? 504 : 503 });
+    });
+    await openForm(page);
+    await fillForm(page);
+    await fakeProof(page);
+    await page.getByRole("button", { name: "Senden" }).click();
+    await expect(page.getByText("Dublette möglich")).toBeVisible();
+
+    await page.getByRole("checkbox", { name: "Dublette möglich" }).check();
+    await fakeProof(page);
+    await page.getByRole("button", { name: "Senden" }).click();
+    await expect(page.getByRole("status")).toContainText("vorübergehend nicht verfügbar");
+    await expect(page.getByText("Dublette möglich")).toBeVisible();
+    expect(requests).toBe(2);
+});
+
 test("refuses unsupported fields instead of silently losing them", async ({ page }) => {
     await openForm(page);
     await page.locator("form").evaluate(form => {

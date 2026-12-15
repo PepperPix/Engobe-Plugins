@@ -27,13 +27,24 @@ test("live ALTCHA proof is verified without sending mail", async ({ page }) => {
     }
     await page.goto(url);
     if (!builtSite) await page.addScriptTag({ path: resolve("static/contact-form.js") });
-    await page.getByLabel("E-Mail", { exact: true }).fill("visitor@127.0.0.1");
-    await page.getByLabel("Nachricht", { exact: true }).fill("ALTCHA browser compatibility test");
     const widget = page.locator("altcha-widget");
-    await widget.getByRole("checkbox").click();
+    await page.keyboard.press("Tab");
+    await expect(page.getByLabel("E-Mail", { exact: true })).toBeFocused();
+    await page.keyboard.type("visitor@127.0.0.1");
+    await page.keyboard.press("Tab");
+    await expect(page.getByLabel("Nachricht", { exact: true })).toBeFocused();
+    await page.keyboard.type("ALTCHA keyboard compatibility test");
+    await page.keyboard.press("Tab");
+    await expect(widget.getByRole("checkbox")).toBeFocused();
+    await page.keyboard.press("Space");
     await expect.poll(() => widget.evaluate(element => element.getState?.()), { timeout: 90_000 }).toBe("verified");
+    const submit = page.getByRole("button", { name: "Senden" });
+    for (let tab = 0; tab < 4 && !(await submit.evaluate(element => element.matches(":focus"))); tab++) {
+        await page.keyboard.press("Tab");
+    }
+    await expect(submit).toBeFocused();
     const responsePromise = page.waitForResponse(response => response.url().endsWith("/v1/forms/form-npx-site/submissions"));
-    await page.locator("form[data-contact-form] button[type=submit]").click();
+    await page.keyboard.press("Enter");
     const response = await responsePromise;
     expect(response.status()).toBe(400);
     expect((await response.json()).code).toBe("email_domain_unroutable");
