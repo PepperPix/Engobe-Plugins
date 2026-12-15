@@ -11,17 +11,15 @@ site and its privacy notice are owned by `nanopix.github.io`; findings come back
   `503` now shows a temporary service error without a new duplicate warning; `504` remains
   ambiguous, and a prior ambiguous attempt keeps its warning even if a confirmed retry gets 503.
   Browser regression tests cover these outcomes.
-- [ ] P.2 Basic keyboard and screen-reader check of the form, challenge and status messages
-  (Chromium, VoiceOver); fix go-live-blocking findings. Chromium keyboard navigation through
-  email, message, the live ALTCHA checkbox and submit was exercised; the live request reached the
-  service but returned the expected IP rate limit (`429`) before the previous test's expected DNS
-  rejection. The browser test uses accessible names/roles for the controls and the status region
-  is `role="status"`. A real VoiceOver pass remains outstanding.
+- [x] P.2 Pilot scope revised on 2026-12-15: Chromium keyboard and accessible role checks;
+  manual VoiceOver testing of the upstream ALTCHA widget is not a release gate. The published
+  shortcode passed keyboard navigation, live proof verification and the expected `400
+  email_domain_unroutable` status check without SMTP. VoiceOver speech was not tested.
 - [x] P.3 Independent review before release (3.2). The separate pilot review found no plugin
   go-live blocker; its finding on 503 presentation is addressed by P.1.
-- [ ] P.4 Publish `Engobe.Plugin.ContactForm` via the per-plugin release workflow (1.6) and
-  verify installation from the published package on a clean test site (2.3). The current package
-  packs locally as version `0.1.0`; publication and clean-site installation from NuGet remain open.
+- [x] P.4 Published [Engobe.Plugin.ContactForm 1.0.0](https://www.nuget.org/packages/Engobe.Plugin.ContactForm/1.0.0)
+  via [the release workflow](https://github.com/PepperPix/Engobe-Plugins/actions/runs/49541799429).
+  Verified NuGet repository signature, clean Engobe 2.0.0 install, build and live browser test.
 
 OpenSpec validation fixes for this change (missing scenarios) are deferred to
 `harden-form-service-post-pilot` in `nanopix/SMTP-Smarthosting`.
@@ -33,7 +31,7 @@ OpenSpec validation fixes for this change (missing scenarios) are deferred to
 - [x] 1.3 Agree on a threat model covering owner-mailbox spam floods, recipient manipulation/open relay, cross-tenant delivery, challenge bypass/distributed bots, spoofed sender/Reply-To, request exhaustion and privacy; document that the server owner's protected configuration is the sole recipient authorization, alongside layered server-side limits, alerting, independent form/tenant shutdown and tenant isolation.
 - [ ] 1.4 Implement the selected ALTCHA Open Source integration: deliver the widget locally, document accessibility and privacy behavior, enforce the 10-minute token lifetime and replay behavior, and provide user-facing errors and the timeout/duplicate-submission message. A manual resend after an ambiguous timeout requires an explicit duplicate warning and visitor action. No separate PoW PoC acceptance gate is required; normal integration and functional tests remain required. Apply the agreed field limits (100/254/150/5,000 characters, 16 KiB request body) in the client and validate them against service responses. Revisit the challenge architecture jointly if significant abuse or usability issues emerge. The locally bundled ALTCHA widget successfully completed a real live challenge; the service verified the proof and rejected the deliberately unrouteable test address before SMTP. The plugin now presents service `503` as a retryable temporary failure, while `504` retains the duplicate warning. Further accessibility and end-to-end failure testing remains open. Remaining full accessibility audit, Firefox/WebKit coverage and further service failure cases moved to `harden-form-service-post-pilot` in `nanopix/SMTP-Smarthosting` (pilot scope 2026-12-15).
 - [ ] 1.5 Pilot: satisfied by the service pilot tasks P.2 (Uptime Kuma alert) and P.3 (form shutdown drill); fuller abuse-limit tests and alert rules follow in `harden-form-service-post-pilot`. Gate public production use on owner recipients entered by the server owner in protected server configuration, tested abuse limits and alerting, and an independent form/tenant shutdown. A dedicated isolated SMTP egress is not required; document that CORS, a challenge and public IDs alone do not prevent abuse.
-- [ ] 1.6 Verify the plugin package uses Apache-2.0 metadata and the existing per-plugin NuGet semantic-release convention; publish it as `Engobe.Plugin.ContactForm` and support the current Engobe major. The package metadata, independent `contact-form` release workflow and tag format are configured; local installation and rendering were tested with Engobe 2.0.0. Publication and independent review remain open.
+- [x] 1.6 Verified Apache-2.0 metadata, per-plugin semantic-release tag `contact-form-v1.0.0`, review and publication for Engobe 2 (P.3, P.4).
 - [x] 1.7 Treat the configured public `formId` as a routing key only; do not add license, entitlement, or authentication checks to the plugin.
 - [x] 1.8 Package the plugin's manifest, shortcode, slots and static assets in the NuGet content layout; verify install and rendering through the supported Engobe plugin command. A locally packed NuGet package was installed from a local feed and rendered in a clean Engobe 2.0.0 site.
 - [x] 1.9 Configure a per-form Origin allowlist only for CORS response headers; do not reject/authorize requests based on `Origin`, and do not treat it as authentication. Service middleware and tests enforce the per-form browser policy; configured and foreign origins were also checked in a browser against the live service.
@@ -43,7 +41,7 @@ OpenSpec validation fixes for this change (missing scenarios) are deferred to
 
 - [ ] 2.1 Implement the fixed-field form, locally delivered ALTCHA challenge flow and accessible success/error states; require email and message, keep name and subject optional, and test keyboard use, validation, rejection, rate limiting, unavailable service and ambiguous timeout with no automatic retry and an explicit manual-resend warning. The headless markup contract and optional standard shortcode are implemented; browser tests cover acceptance, missing/rejected challenges, rate limiting, network failure, explicit retry confirmation, unsupported fields, size limits and site-owned constraints. P.1 now distinguishes retryable `503` from ambiguous `504`; keyboard navigation through the live challenge was exercised in Chromium. A real VoiceOver check and further accessibility/service failure cases remain open. Remaining full accessibility audit, Firefox/WebKit coverage and further service failure cases moved to `harden-form-service-post-pilot` in `nanopix/SMTP-Smarthosting` (pilot scope 2026-12-15).
 - [x] 2.2 Package the plugin independently; inspect the package file selection and verify that no planning files or secrets are included.
-- [ ] 2.3 Document installation, public configuration, challenge privacy, acceptance semantics, fixed owner-recipient behavior and abuse-control go-live prerequisites; verify the documented steps against a clean test site. Documentation exists and a local-feed installation and render were verified with Engobe 2.0.0; installation from the published package remains open.
+- [x] 2.3 Document installation, public configuration, challenge privacy, acceptance semantics, fixed owner-recipient behavior and abuse-control go-live prerequisites; verify the documented steps against a clean test site. Verified from NuGet in P.4.
 
 ## 3. Integration
 
